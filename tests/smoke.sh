@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+lua="${LUA:-lua}"; luac="${LUAC:-luac}"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+out="$tmp/SD-KranesSmokeTest"
+"$here/new-mod.sh" SmokeTest "$out"
+
+if rg -F -e __MOD__ -e __TITLE__ -e __YEAR__ "$out" --hidden --glob '!.git'; then echo "placeholder left"; exit 1; fi
+grep -q "Kranes Smoke Test" "$out/NEXUS.bbcode"
+git -C "$out" symbolic-ref --short HEAD | grep -qx main
+git -C "$out" remote get-url origin | grep -qx "git@github.com:LeeKrane/SD-KranesSmokeTest.git"
+[ -x "$out/scripts/build.sh" ]
+
+find "$out/mods" -name '*.lua' -exec "$luac" -p {} +
+(cd "$out/mods/SD-KranesSmokeTest/Scripts" && "$lua" selftest.lua)
+touch "$out/mods/SD-KranesSmokeTest/Scripts/probe.lua" "$out/mods/SD-KranesSmokeTest/Scripts/dev.lua" "$out/mods/SD-KranesSmokeTest/Scripts/devices.lua"
+(cd "$out" && scripts/build.sh v0.1)
+zip="$out/dist/SD-KranesSmokeTest-v0.1.zip"
+list="$(unzip -Z1 "$zip")"
+! echo "$list" | grep -qvE '^SD-KranesSmokeTest/' || { echo "bad top folder"; exit 1; }
+! echo "$list" | grep -qE '/(selftest|probe|dev)([_-][^/]*)?\.lua$' || { echo "dev file shipped"; exit 1; }
+echo "$list" | grep -qx 'SD-KranesSmokeTest/enabled.txt'
+echo "$list" | grep -qx 'SD-KranesSmokeTest/Scripts/devices.lua'
+
+"$here/new-mod.sh" Esc "$tmp/esc" "A/B & C" >/dev/null
+grep -qF "[size=5][b]A/B & C[/b][/size]" "$tmp/esc/NEXUS.bbcode"
+grep -q "Copyright (c) $(date +%Y) Krane" "$out/LICENSE"
+if "$here/new-mod.sh" SmokeTest "$out" 2>/dev/null; then echo "overwrote existing"; exit 1; fi
+if "$here/new-mod.sh" bad-name "$tmp/x" 2>/dev/null; then echo "accepted bad name"; exit 1; fi
+echo "smoke ok"
