@@ -1,6 +1,6 @@
 # SurrounDead mods
 
-Each `SD-*` dir is its own git repo. New mod: `./new-mod.sh <Name>` (see README.md). Scaffold changes: edit `template/`, run `tests/smoke.sh`.
+Each `SD-*` dir is its own git repo, tracked here as a submodule (the pin only moves when you commit it here). New mod: `./new-mod.sh <Name>` (see README.md). Scaffold changes: edit `template/`, run `tests/smoke.sh`.
 
 Conventions and Release checklist apply to `SD-Kranes*` mods built from this scaffold. SD-Coop follows its own files. Do not retrofit existing mods unless asked.
 

@@ -1,0 +1,15 @@
+[submodule "SD-Coop"]
+	path = SD-Coop
+	url = git@github.com:LeeKrane/SD-Coop.git
+[submodule "SD-KranesBiggerBackpacks"]
+	path = SD-KranesBiggerBackpacks
+	url = git@github.com:LeeKrane/SD-KranesBiggerBackpacks.git
+[submodule "SD-KranesSkipIntro"]
+	path = SD-KranesSkipIntro
+	url = git@github.com:LeeKrane/SD-KranesSkipIntro.git
+[submodule "SD-KranesVanitySlots"]
+	path = SD-KranesVanitySlots
+	url = git@github.com:LeeKrane/SD-KranesVanitySlots.git
+[submodule "SD-KranesVitalWarning"]
+	path = SD-KranesVitalWarning
+	url = git@github.com:LeeKrane/SD-KranesVitalWarning.git

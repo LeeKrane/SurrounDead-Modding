@@ -8,4 +8,4 @@ Scaffold for new SurrounDead UE4SS Lua mods (game 0.8.0, UE4SS 4.0.0).
 tests/smoke.sh              # checks the scaffold end to end (needs lua, luac, rg, unzip, python3, git 2.28+)
 ```
 
-`template/` is the skeleton. `__MOD__` (`SD-KranesFoo`) and `__TITLE__` (`Kranes Foo`) are substituted; `TODO` markers in README, NEXUS.bbcode and TESTING.md are yours to fill. `MODPACK.md` is the modpack install guide and mod registry. Sibling `SD-*` dirs are separate repos and ignored here.
+`template/` is the skeleton. `__MOD__` (`SD-KranesFoo`) and `__TITLE__` (`Kranes Foo`) are substituted; `TODO` markers in README, NEXUS.bbcode and TESTING.md are yours to fill. `MODPACK.md` is the modpack install guide and mod registry. `SD-*` dirs are git submodules (each its own repo). After creating a mod's GitHub repo and pushing, register it with `git submodule add git@github.com:LeeKrane/<SD-KranesFoo>.git SD-KranesFoo`; bump pins with `git submodule update --remote` and commit.
