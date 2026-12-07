@@ -18,7 +18,7 @@ Unzip a release archive into `Binaries/Win64/ue4ss/Mods/` (it contains the `__MO
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `debug` | `false` | TODO |
+| `debug` | `false` | Log every step to `UE4SS.log` with the prefix `[__MOD__] debug:`. Turn on only when reporting a problem. |
 
 Edit `Scripts/config.lua`. Restart the game after a change.
 

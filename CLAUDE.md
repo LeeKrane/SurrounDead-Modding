@@ -18,6 +18,7 @@ Conventions and Release checklist apply to `SD-Kranes*` mods built from this sca
 ## Conventions
 - Repo, mod folder, zip, log prefix: `SD-Kranes<Name>`. Remote `git@github.com:LeeKrane/SD-Kranes<Name>.git`, branch `main`.
 - Tags `vMAJOR.MINOR`, first release `v0.1`. The tag is the only version source.
+- Every mod has `debug = false` in `config.lua`; verbose lines go through `log.debug` (prefix `[SD-Kranes<Name>] debug:`), always-on lines through `log.info`.
 - Lua: 4-space indent, `require` for modules, logic in pure modules so `selftest.lua` runs under plain Lua. `selftest.lua`, `probe.lua`/`probe_*`/`probe-*`, `dev.lua`/`dev_*`/`dev-*` are never zipped. Probes live in `probe/` outside `mods/`.
 - LICENSE MIT "Krane"; add other holders only when the mod derives from their work.
 - Public docs: mention SDCoop only if the mod's behaviour depends on co-op; client-side mods do not mention it or multiplayer. No hot-reload, FPS or unrelated-crash warnings.

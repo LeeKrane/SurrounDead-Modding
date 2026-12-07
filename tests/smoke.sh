@@ -14,6 +14,7 @@ git -C "$out" remote get-url origin | grep -qx "git@github.com:LeeKrane/SD-Krane
 
 find "$out/mods" -name '*.lua' -exec "$luac" -p {} +
 (cd "$out/mods/SD-KranesSmokeTest/Scripts" && "$lua" selftest.lua)
+grep -q 'log.verbose = cfg.debug == true' "$out/mods/SD-KranesSmokeTest/Scripts/main.lua"
 touch "$out/mods/SD-KranesSmokeTest/Scripts/probe.lua" "$out/mods/SD-KranesSmokeTest/Scripts/dev.lua" "$out/mods/SD-KranesSmokeTest/Scripts/devices.lua"
 (cd "$out" && scripts/build.sh v0.1)
 zip="$out/dist/SD-KranesSmokeTest-v0.1.zip"
@@ -22,6 +23,7 @@ list="$(unzip -Z1 "$zip")"
 ! echo "$list" | grep -qE '/(selftest|probe|dev)([_-][^/]*)?\.lua$' || { echo "dev file shipped"; exit 1; }
 echo "$list" | grep -qx 'SD-KranesSmokeTest/enabled.txt'
 echo "$list" | grep -qx 'SD-KranesSmokeTest/Scripts/devices.lua'
+echo "$list" | grep -qx 'SD-KranesSmokeTest/Scripts/log.lua'
 
 "$here/new-mod.sh" Esc "$tmp/esc" "A/B & C" >/dev/null
 grep -qF "[size=5][b]A/B & C[/b][/size]" "$tmp/esc/NEXUS.bbcode"
