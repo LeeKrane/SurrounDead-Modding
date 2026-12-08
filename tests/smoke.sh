@@ -7,10 +7,11 @@ out="$tmp/SD-KranesSmokeTest"
 "$here/new-mod.sh" SmokeTest "$out"
 
 if rg -F -e __MOD__ -e __TITLE__ -e __YEAR__ "$out" --hidden --glob '!.git'; then echo "placeholder left"; exit 1; fi
-grep -q "Kranes Smoke Test" "$out/NEXUS.bbcode"
+grep -q "Krane's Smoke Test" "$out/NEXUS.bbcode"
 git -C "$out" symbolic-ref --short HEAD | grep -qx main
 git -C "$out" remote get-url origin | grep -qx "git@github.com:LeeKrane/SD-KranesSmokeTest.git"
 [ -x "$out/scripts/build.sh" ]
+grep -qx "## v0.1" "$out/CHANGELOG.md"
 
 find "$out/mods" -name '*.lua' -exec "$luac" -p {} +
 (cd "$out/mods/SD-KranesSmokeTest/Scripts" && "$lua" selftest.lua)

@@ -22,6 +22,7 @@ Conventions and Release checklist apply to `SD-Kranes*` mods built from this sca
 - Lua: 4-space indent, `require` for modules, logic in pure modules so `selftest.lua` runs under plain Lua. `selftest.lua`, `probe.lua`/`probe_*`/`probe-*`, `dev.lua`/`dev_*`/`dev-*` are never zipped. Probes live in `probe/` outside `mods/`.
 - LICENSE MIT "Krane"; add other holders only when the mod derives from their work.
 - Public docs: mention SDCoop only if the mod's behaviour depends on co-op; client-side mods do not mention it or multiplayer. No hot-reload, FPS or unrelated-crash warnings.
+- `CHANGELOG.md`: newest version first, one `## vX.Y` heading per release, one short line per change in plain player words (what changed in game, no code, file or setting names).
 - README, NEXUS.bbcode and TESTING.md must agree. Mark a case tested only once the user tested it.
 - Install text says extract into `Mods/`, never the game root. UE4SS cannot be linked as a Nexus requirement.
 
@@ -31,6 +32,7 @@ Install guide and registry for the SurrounDead 0.8.0 modpack: one table row per 
 ## Release checklist
 1. Remove probes, diagnostics, plans, specs, HANDOFF. No "former version" wording; no stale "not tested" lines.
 2. Add `showcase.jpg` (compressed from PNG) near the top of README.
-3. Squash to one commit `add mod`, tag `v0.1`, push. Fix after release: amend, force-push, re-tag, delete the old release.
-4. CI builds the GitHub release zip. The user uploads it by hand on Nexus with the NEXUS.bbcode text; write the file-options text and changelog.
-5. LAST step, after the Nexus page is live: add or update the mod's row (version, Nexus link, install, notes) in `MODPACK.md`.
+3. Add the version's section to `CHANGELOG.md`.
+4. Squash to one commit `add mod`, tag `v0.1`, push. Fix after release: amend, force-push, re-tag, delete the old release.
+5. CI builds the GitHub release zip. The user uploads it by hand on Nexus with the NEXUS.bbcode text; write the file-options text; the Nexus changelog is the `CHANGELOG.md` section.
+6. LAST step, after the Nexus page is live: add or update the mod's row (version, Nexus link, install, notes) in `MODPACK.md`.

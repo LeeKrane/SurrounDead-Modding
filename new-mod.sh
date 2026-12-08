@@ -7,7 +7,9 @@ here="$(cd "$(dirname "$0")" && pwd)"
 mod="SD-Kranes$name"
 target="${2:-$here/$mod}"
 [ ! -e "$target" ] || { echo "exists: $target" >&2; exit 1; }
-title="${3:-Kranes $(sed -E 's/([a-z0-9])([A-Z])/\1 \2/g' <<<"$name")}"
+owner="Krane"
+title="${3:-}"
+[ -n "$title" ] || title="$owner's $(sed -E 's/([a-z0-9])([A-Z])/\1 \2/g' <<<"$name")"
 
 mkdir -p "$target"
 trap 'rm -rf "$target"' ERR
