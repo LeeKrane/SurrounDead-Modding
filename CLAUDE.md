@@ -13,7 +13,7 @@ Conventions and Release checklist apply to `SD-Kranes*` mods built from this sca
 - Ctrl+R hot reload and Ctrl+H header dump crash the game. Restart after every Lua edit.
 - F5 is the game's save key, F1-F3 taken by the Keybinds mod. Use Ctrl+F-keys for hotkeys.
 - Nexus returns 403 to fetches.
-- Dev loop: symlink `mods/<Name>` into the game's `Mods/` folder.
+- Dev loop: symlink `mods/<Name>` into the game's `Mods/` folder. For scripted in-game tests run `devtools/devrc.sh on` (game-thread Lua bridge, see `devtools/KranesDevRC/README.md`), and `devtools/devrc.sh off` when testing ends. It is never left enabled or shipped.
 
 ## Conventions
 - Repo, mod folder, zip, log prefix: `SD-Kranes<Name>`. Remote `git@github.com:LeeKrane/SD-Kranes<Name>.git`, branch `main`.
@@ -30,7 +30,7 @@ Conventions and Release checklist apply to `SD-Kranes*` mods built from this sca
 Install guide and registry for the SurrounDead 0.8.0 modpack: one table row per mod (link, install path, notes). Third-party mods are documented, not vendored: no mod source, game files, UE4SS binaries or release archives in this repo. Update a mod's row in the same change whenever its behavior, dependencies or config change. Commits touching only the pack are descriptive of what changed in the pack.
 
 ## Release checklist
-1. Remove probes, diagnostics, plans, specs, HANDOFF. No "former version" wording; no stale "not tested" lines.
+1. Run `devtools/devrc.sh off`. Remove probes, diagnostics, plans, specs, HANDOFF. No "former version" wording; no stale "not tested" lines.
 2. Add `showcase.jpg` (compressed from PNG) near the top of README.
 3. Add the version's section to `CHANGELOG.md`.
 4. Squash to one commit `add mod`, tag `v0.1`, push. Fix after release: amend, force-push, re-tag, delete the old release.

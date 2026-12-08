@@ -30,5 +30,14 @@ echo "$list" | grep -qx 'SD-KranesSmokeTest/Scripts/log.lua'
 grep -qF "[size=5][b]A/B & C[/b][/size]" "$tmp/esc/NEXUS.bbcode"
 grep -q "Copyright (c) $(date +%Y) Krane" "$out/LICENSE"
 if "$here/new-mod.sh" SmokeTest "$out" 2>/dev/null; then echo "overwrote existing"; exit 1; fi
+mkdir -p "$tmp/Mods"
+export SD_MODS="$tmp/Mods" SDRC_DIR="$tmp/sdrc"
+"$here/devtools/devrc.sh" on >/dev/null
+[ "$(readlink "$tmp/Mods/KranesDevRC")" = "$here/devtools/KranesDevRC" ] || { echo "devrc on: no link"; exit 1; }
+"$here/devtools/devrc.sh" status | grep -qx on
+touch "$tmp/sdrc/cmd.lua"
+"$here/devtools/devrc.sh" off >/dev/null
+[ ! -e "$tmp/Mods/KranesDevRC" ] && [ ! -e "$tmp/sdrc/cmd.lua" ] || { echo "devrc off left files"; exit 1; }
+"$here/devtools/devrc.sh" status | grep -qx off
 if "$here/new-mod.sh" bad-name "$tmp/x" 2>/dev/null; then echo "accepted bad name"; exit 1; fi
 echo "smoke ok"
