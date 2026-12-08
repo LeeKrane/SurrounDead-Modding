@@ -13,3 +13,6 @@
 [submodule "SD-KranesVitalWarning"]
 	path = SD-KranesVitalWarning
 	url = git@github.com:LeeKrane/SD-KranesVitalWarning.git
+[submodule "SD-KranesBiggerContainers"]
+	path = SD-KranesBiggerContainers
+	url = git@github.com:LeeKrane/SD-KranesBiggerContainers.git
