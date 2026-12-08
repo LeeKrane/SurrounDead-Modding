@@ -10,6 +10,7 @@ Conventions and Release checklist apply to `SD-Kranes*` mods built from this sca
 - Never ship UE4SS inside a mod: a second copy overwrites `dwmapi.dll` and `mods.txt`.
 - Pull `UE4SS.log` yourself.
 - Only pre-hooks fire; post-hooks never do. Wrap every game call in `pcall`.
+- Run Lua only on the game thread: `LoopInGameThreadWithDelay` and `ExecuteInGameThreadWithDelay`, never `LoopAsync`, `ExecuteWithDelay` or `ExecuteAsync`. Pass named functions, not inline ones. Off-thread Lua corrupts the mod's Lua state and crashes later (`Ref was not function`, access violation at a tiny address). Prefer polling with `FindAllOf` over `NotifyOnNewObject`, which can fire on the loading thread. The template selftest rejects the three off-thread calls and inline callbacks to `ExecuteInGameThread`.
 - Ctrl+R hot reload and Ctrl+H header dump crash the game. Restart after every Lua edit.
 - F5 is the game's save key, F1-F3 taken by the Keybinds mod. Use Ctrl+F-keys for hotkeys.
 - Nexus returns 403 to fetches.

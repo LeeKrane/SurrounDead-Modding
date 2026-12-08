@@ -15,6 +15,11 @@ grep -qx "## v0.1" "$out/CHANGELOG.md"
 
 find "$out/mods" -name '*.lua' -exec "$luac" -p {} +
 (cd "$out/mods/SD-KranesSmokeTest/Scripts" && "$lua" selftest.lua)
+for bad in 'LoopAsync(1, f)' 'ExecuteWithDelay(1, f)' 'ExecuteAsync(f)' 'ExecuteInGameThread(function() end)'; do
+    printf '%s\n' "$bad" > "$out/mods/SD-KranesSmokeTest/Scripts/bad.lua"
+    if (cd "$out/mods/SD-KranesSmokeTest/Scripts" && "$lua" selftest.lua >/dev/null 2>&1); then echo "selftest missed off-thread call: $bad"; exit 1; fi
+done
+rm "$out/mods/SD-KranesSmokeTest/Scripts/bad.lua"
 grep -q 'log.verbose = cfg.debug == true' "$out/mods/SD-KranesSmokeTest/Scripts/main.lua"
 touch "$out/mods/SD-KranesSmokeTest/Scripts/probe.lua" "$out/mods/SD-KranesSmokeTest/Scripts/dev.lua" "$out/mods/SD-KranesSmokeTest/Scripts/devices.lua"
 (cd "$out" && scripts/build.sh v0.1)
