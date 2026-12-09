@@ -16,3 +16,6 @@
 [submodule "SD-KranesBiggerContainers"]
 	path = SD-KranesBiggerContainers
 	url = git@github.com:LeeKrane/SD-KranesBiggerContainers.git
+[submodule "SD-KranesMeleeNoAim"]
+	path = SD-KranesMeleeNoAim
+	url = git@github.com:LeeKrane/SD-KranesMeleeNoAim.git
